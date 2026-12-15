@@ -8,6 +8,7 @@ import {
   ShoppingBag,
   Sparkles,
   ArrowDown,
+  Database,
 } from "lucide-react";
 import { SPECIAL_CAKES, BUSINESS_INFO, Cake } from "@/data/cakes";
 import FloatingIngredients from "./FloatingIngredients";
@@ -17,7 +18,9 @@ interface CakeHeroProps {
   onSelectIndex: (index: number) => void;
   onAddSpecialCake: (cake: Cake) => void;
   onOpenCart: () => void;
+  onOpenAdmin: () => void;
   cartCount: number;
+  pendingOrdersCount: number;
 }
 
 export default function CakeHero({
@@ -25,7 +28,9 @@ export default function CakeHero({
   onSelectIndex,
   onAddSpecialCake,
   onOpenCart,
+  onOpenAdmin,
   cartCount,
+  pendingOrdersCount,
 }: CakeHeroProps) {
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
@@ -223,19 +228,38 @@ export default function CakeHero({
           </a>
         </nav>
 
-        <button
-          onClick={onOpenCart}
-          style={{ backgroundColor: currentCake.accentColor }}
-          className="relative flex items-center gap-2 text-[#141414] font-bold px-5 py-2.5 rounded-full text-xs sm:text-sm tracking-wide shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
-        >
-          <ShoppingBag className="w-4 h-4" />
-          <span>Mi Pedido</span>
-          {cartCount > 0 && (
-            <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#141414] px-1.5 text-[11px] font-extrabold text-white">
-              {cartCount}
-            </span>
-          )}
-        </button>
+        <div className="flex items-center gap-2.5">
+          <button
+            onClick={onOpenAdmin}
+            title="Panel de clientes y órdenes"
+            className="relative flex items-center gap-1.5 rounded-full border border-white/25 bg-black/25 backdrop-blur-md px-3.5 py-2.5 text-xs font-bold tracking-wide text-white hover:bg-white/15 transition cursor-pointer"
+          >
+            <Database className="w-4 h-4" />
+            <span className="hidden sm:inline">Gestión BD</span>
+            {pendingOrdersCount > 0 && (
+              <span
+                style={{ backgroundColor: currentCake.accentColor }}
+                className="flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-extrabold text-[#141414]"
+              >
+                {pendingOrdersCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            onClick={onOpenCart}
+            style={{ backgroundColor: currentCake.accentColor }}
+            className="relative flex items-center gap-2 text-[#141414] font-bold px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm tracking-wide shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <ShoppingBag className="w-4 h-4" />
+            <span>Mi Pedido</span>
+            {cartCount > 0 && (
+              <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#141414] px-1.5 text-[11px] font-extrabold text-white">
+                {cartCount}
+              </span>
+            )}
+          </button>
+        </div>
       </header>
 
       {/* Giant Condensed Background Title */}
